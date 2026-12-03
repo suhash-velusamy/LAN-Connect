@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAN Connect - Group Chat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- 1. Join Screen -->
+    <div id="join-screen" class="screen">
+        <div class="join-card">
+            <h1>LAN Connect</h1>
+            <p class="subtitle">Simple Local Network Group Chat</p>
+
+            <form id="join-form" novalidate>
+                <input
+                    type="text"
+                    id="username-input"
+                    placeholder="Enter your username..."
+                    maxlength="25"
+                    autocomplete="off"
+                >
+                <button type="submit">Join Chat</button>
+            </form>
+
+            <p id="join-error" class="error-text"></p>
+        </div>
+    </div>
+
+    <!-- 2. Chat Screen (hidden until user joins) -->
+    <div id="chat-screen" class="screen hidden">
+        <header class="chat-header">
+            <span class="brand">LAN Connect</span>
+            <span class="user-badge">You: <strong id="current-user"></strong></span>
+        </header>
+
+        <div class="chat-body">
+            <!-- Sidebar showing online users and count -->
+            <aside class="sidebar">
+                <h2>Online (<span id="user-count">0</span>)</h2>
+                <ul id="users-list"></ul>
+            </aside>
+
+            <!-- Main chat area -->
+            <main class="chat-main">
+                <div id="chat-messages" class="messages"></div>
+
+                <p id="message-error" class="error-text message-error"></p>
+
+                <form id="message-form" class="message-form">
+                    <input
+                        type="text"
+                        id="message-input"
+                        placeholder="Type a message (max 200 chars)..."
+                        maxlength="200"
+                        autocomplete="off"
+                    >
+                    <button type="submit">Send</button>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <!-- Local Socket.IO v4.7.5 client so the app works offline on a LAN -->
+    <script src="{{ url_for('static', filename='socket.io.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
